@@ -9,7 +9,7 @@ env:
   comment: "M_Off_Pro_2019_Retail_En.zip"
   url: "https://once.arfiles.net/M_Off_Pro_2019_Retail_En.zip"
   file_name: "M_Off_Pro_2019_Retail_En.zip"
-  piece_size: 32# Check the README.md for recommended piece size
+  piece_size: 19# Check the README.md for recommended piece size
       
 jobs:
   create:
