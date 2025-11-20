@@ -1,0 +1,31 @@
+name: Create torrent
+on:
+  push:
+    branches:
+      - master
+      
+env:
+  name: "M_Off_Pro_2019_Retail_En.zip"
+  comment: "M_Off_Pro_2019_Retail_En.zip"
+  url: "https://once.arfiles.net/M_Off_Pro_2019_Retail_En.zip"
+  file_name: "M_Off_Pro_2019_Retail_En.zip"
+  piece_size: 32# Check the README.md for recommended piece size
+      
+jobs:
+  create:
+    runs-on: ubuntu-20.04
+    steps:
+      - name: Install mktorrent
+        run: sudo apt-get install mktorrent
+        
+      - name: Download file
+        run: wget -nv -O "$file_name" "$url"
+        
+      - name: Create torrent using mktorrent
+        run: mktorrent -c "$comment" -l $piece_size -o "${name}.torrent" -w "$url" "$file_name"
+        
+      - name: Upload torrent file
+        uses: actions/upload-artifact@v2
+        with:
+          name: ${{ env.name }}
+          path: ${{ env.name }}.torrent
